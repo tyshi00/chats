@@ -2169,10 +2169,6 @@ object MatrixRepository {
                 if (_roomList.value.isEmpty()) preloadRoomListFromDisk()
                 restored
            } else {
-                // Keep a pending Beeper code request: this restore runs at
-                // process start / startSync while the user is still between
-                // "request code" and "log in", and a blanket clear() erased
-                // the request id ("no pending code request").
                 val prefs = ctx.chatsPrefs()
                 val pendingRequest = prefs.getString(KEY_BEEPER_REQUEST_ID, null)
                 prefs.edit().clear().apply()
